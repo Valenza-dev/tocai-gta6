@@ -294,11 +294,18 @@ input[type=range].pk-focus::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(29
 /* ---- Apoie o projeto ---- */
 .credit-row { display: flex; align-items: stretch; justify-content: center; gap: 8px; margin: 22px 0 10px; }
 .credit-row .credit { margin: 0; }
-.apoie-link { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: linear-gradient(135deg, rgba(29,185,84,.22), rgba(29,185,84,.08)); border: 1px solid rgba(29,185,84,.35); }
-.apoie-link .heart { font-size: 20px; line-height: 1; }
+/* botão de verdade: cor sólida da marca, seta, brilho pulsando de leve */
+.apoie-link { position: relative; display: flex; align-items: center; gap: 7px; padding: 7px 10px 7px 7px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3)); border: 0; color: #fff;
+  box-shadow: 0 4px 14px rgba(255, 79, 149, .45); animation: apoie-pulse 2.4s ease-in-out infinite; }
+.apoie-link .heart { width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .95); display: grid; place-items: center; font-size: 16px; line-height: 1; flex: none; }
 .apoie-link .al { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
-.apoie-link small { font-size: 10.5px; color: var(--dim); }
+.apoie-link small { font-size: 10px; color: rgba(255, 255, 255, .85); font-weight: 600; }
 .apoie-link b { font-size: 13.5px; font-weight: 800; color: #fff; white-space: nowrap; }
+.apoie-link .go { font-size: 24px; font-weight: 800; line-height: 1; margin-left: 1px; opacity: .95; }
+.apoie-link:active { transform: scale(.97); }
+.apoie-link.pk-focus { box-shadow: 0 0 0 2px #fff, 0 4px 18px rgba(255, 79, 149, .7) !important; transform: scale(1.04); animation: none; }
+@keyframes apoie-pulse { 0%, 100% { box-shadow: 0 4px 14px rgba(255, 79, 149, .40); } 50% { box-shadow: 0 4px 22px rgba(255, 79, 149, .80); } }
 .apoie-txt { font-size: 13px; color: var(--dim); line-height: 1.45; margin: 4px 0 10px; }
 .apoie-txt b { color: #fff; }
 .apoie-qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

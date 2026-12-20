@@ -1,0 +1,1 @@
+tocai-launcher.asi: liga o player quando o jogo abre. Compilado de codigo-fonte/tocai_launcher.c.

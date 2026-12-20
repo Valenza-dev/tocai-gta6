@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tocaí — Tutorial de instalação e uso</title>
+<style>
+  :root { --g:#1DB954; --g2:#1ed760; --pk:#E5307C; --bg:#121212; --s:#181818; --s2:#222; --t:#fff; --d:#b3b3b3; --line:rgba(255,255,255,.09); --warn:#f5b301; --bad:#ff6b6b; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--t); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif }
+  a { color:var(--g2) }
+  .wrap { max-width:880px; margin:0 auto; padding:32px 22px 80px }
+  header { display:flex; gap:20px; align-items:center; padding:28px; border-radius:18px;
+           background:linear-gradient(135deg,#7a3ce833,#e5307c22 40%,#18181800 70%),var(--s); border:1px solid var(--line) }
+  header img { width:88px; height:88px; border-radius:20px; box-shadow:0 8px 30px #1db95455 }
+  header h1 { margin:0; font-size:38px; letter-spacing:-.5px }
+  header p { margin:4px 0 0; color:var(--d) }
+  nav { margin:22px 0 8px; display:flex; flex-wrap:wrap; gap:8px }
+  nav a { text-decoration:none; color:var(--t); background:var(--s2); border:1px solid var(--line); padding:6px 12px; border-radius:99px; font-size:14px }
+  nav a:hover { border-color:var(--g) }
+  h2 { margin:46px 0 12px; font-size:26px; display:flex; align-items:center; gap:10px }
+  h2 .n { background:var(--g); color:#000; font-size:15px; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; flex:none }
+  h3 { margin:26px 0 6px; font-size:19px }
+  .card { background:var(--s); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:14px 0 }
+  .step { display:grid; grid-template-columns:54px 1fr; gap:16px; align-items:start }
+  .step .big { font-size:30px; font-weight:700; color:var(--g); text-align:center; line-height:1.1 }
+  .file { display:inline-block; font-family:Consolas,monospace; background:#000; border:1px solid #2c2c2c; border-radius:6px; padding:1px 8px; color:#e8ffe8; font-size:14.5px; white-space:nowrap }
+  kbd { display:inline-block; min-width:26px; text-align:center; font:600 13px Consolas,monospace; color:#fff; background:linear-gradient(#3a3a3a,#262626);
+        border:1px solid #555; border-bottom-width:3px; border-radius:6px; padding:2px 7px; margin:0 1px }
+  table { width:100%; border-collapse:collapse; margin:8px 0 }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { color:var(--d); font-weight:600; font-size:14px }
+  .tip, .warn, .bad { border-radius:12px; padding:12px 16px; margin:14px 0; border:1px solid }
+  .tip { background:#1db95414; border-color:#1db95455 }
+  .warn { background:#f5b30112; border-color:#f5b30155 }
+  .bad { background:#ff6b6b12; border-color:#ff6b6b55 }
+  .tip b:first-child, .warn b:first-child, .bad b:first-child { display:block; margin-bottom:2px }
+  .tree { font-family:Consolas,monospace; font-size:14px; background:#0b0b0b; border:1px solid #262626; border-radius:12px; padding:14px 18px; white-space:pre; overflow:auto; color:#cfcfcf }
+  .tree em { color:var(--g2); font-style:normal }
+  .feat { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px }
+  .feat div { background:var(--s); border:1px solid var(--line); border-radius:12px; padding:14px 16px }
+  .feat b { display:block; margin-bottom:2px }
+  .feat span { color:var(--d); font-size:14.5px }
+  details { background:var(--s); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0 }
+  details summary { cursor:pointer; font-weight:600 }
+  details[open] summary { margin-bottom:6px }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 }
+  .flow span { background:var(--s2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:14.5px }
+  .flow i { color:var(--g); font-style:normal; font-weight:700 }
+  footer { margin-top:60px; color:var(--d); font-size:14px; border-top:1px solid var(--line); padding-top:18px }
+  @media print { body { background:#fff; color:#000 } .card,.feat div,details,header { background:#fff; border-color:#ccc } nav { display:none } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="arquivos/app/tocai/icon.png" alt="Ícone do Tocaí" style="box-shadow:0 8px 30px #e5307c55">
+  <div>
+    <h1>Tocaí</h1>
+    <p>Seu player de música dentro do celular do GTA VI. Busque, toque e monte playlists sem sair do jogo.<br>
+    Criado por <b>Valenza.dev</b></p>
+  </div>
+</header>
+
+<nav>
+  <a href="#oque">O que é</a><a href="#precisa">O que precisa</a><a href="#instalar">Instalar</a><a href="#usar">Usar no jogo</a>
+  <a href="#controles">Controles</a><a href="#carro">Som e carro</a><a href="#problemas">Problemas</a><a href="#atualizar">Atualizar</a>
+  <a href="#remover">Desinstalar</a><a href="#suporte">Suporte</a><a href="#apoie">💚 Apoie</a><a href="#creditos">Créditos</a>
+</nav>
+
+<h2 id="oque"><span class="n">?</span>O que é o Tocaí</h2>
+<p>O Tocaí é um app novo no celular do personagem (o <b>iFruit</b>). Você pesquisa qualquer música do YouTube ou do
+SoundCloud e ela toca no jogo, como um Spotify. Guardou o celular? A música continua tocando.</p>
+<div class="feat">
+  <div><b>🔎 Busca de verdade</b><span>YouTube, SoundCloud, links e playlists do YouTube e links do Spotify.</span></div>
+  <div><b>💚 Biblioteca</b><span>Curtidas, playlists, histórico e fila. Fica tudo salvo, e cada personagem tem a sua.</span></div>
+  <div><b>🚗 Bluetooth do carro</b><span>Entrou no carro, a música sai pelo som dele, com grave e até estourando no talo.</span></div>
+  <div><b>🎧 Som realista</b><span>Celular no bolso, carro de porta aberta, eco em garagem e túnel, som abafado debaixo d'água.</span></div>
+  <div><b>⏯ Atalhos</b><span>Passe, volte e pause a música sem abrir o celular (<kbd>F5</kbd> <kbd>F6</kbd> <kbd>F7</kbd>).</span></div>
+  <div><b>⚡ Automático</b><span>Abriu o jogo, o Tocaí liga sozinho. Fechou o jogo, ele desliga.</span></div>
+</div>
+
+<div class="card" style="border-color:#1db95466;background:linear-gradient(135deg,#1db9541f,#18181800 70%),var(--s)">
+  <b style="font-size:18px">🎮 Também tem Tocaí no GTA V Roleplay (FiveM)</b>
+  <p style="margin:6px 0 10px">O Tocaí nasceu como mod de <b>Roleplay para FiveM</b> (QBX), também criado por Valenza.dev. Lá ele tem recursos de servidor,
+  como caixa de som 3D, música sincronizada entre jogadores e modo DJ. Quer conhecer a versão Roleplay e ver o que esperar quando o GTA VI tiver RP?</p>
+  <a href="https://www.youtube.com/watch?v=kCXzrbXTeJ8" style="display:inline-block;background:var(--g);color:#000;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:99px">▶ Ver o vídeo da versão FiveM</a>
+</div>
+
+<h2 id="precisa"><span class="n">1</span>O que você precisa ter</h2>
+<div class="card">
+  <ul>
+    <li><b>GTA VI rodando pelo VODKA</b>, já funcionando no seu PC.</li>
+    <li><b>Windows 10 ou 11</b>, com <b>internet</b> (as músicas vêm do YouTube na hora).</li>
+    <li><b>VISE</b> e <b>phone-kit</b>, os mods que colocam scripts e apps no celular do jogo.
+      <br><span style="color:var(--d)">Não tem? Sem problema: eles estão na pasta <span class="file">extras</span> e o instalador coloca sozinho.</span></li>
+  </ul>
+  <p style="margin:0">O resto (Python, ffmpeg etc.) o arquivo <span class="file">1 - Instalar requisitos.bat</span> instala para você.</p>
+</div>
+
+<h2 id="instalar"><span class="n">2</span>Instalação em 3 passos</h2>
+<div class="warn"><b>⚠ Feche o jogo antes de instalar.</b>Feche também o VODKA Launcher.</div>
+
+<div class="card step">
+  <div class="big">1</div>
+  <div>
+    <h3 style="margin-top:0">Instale os requisitos (só na primeira vez)</h3>
+    Dê dois cliques em <span class="file">1 - Instalar requisitos.bat</span>.<br>
+    Ele instala o <b>Python</b>, o <b>yt-dlp</b> (que busca as músicas), o <b>ffmpeg</b> (que toca o áudio) e o <b>Node.js</b>.
+    Vão aparecer algumas instalações; espere até ler <i>"Requisitos prontos!"</i>.
+    <div class="tip"><b>💡 O Windows mostrou "O Windows protegeu o computador"?</b>Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Esse aviso aparece com qualquer .bat baixado da internet.</div>
+  </div>
+</div>
+
+<div class="card step">
+  <div class="big">2</div>
+  <div>
+    <h3 style="margin-top:0">Instale o Tocaí</h3>
+    Dê dois cliques em <span class="file">2 - Instalar Tocai.bat</span>.<br>
+    Se ele pedir, <b>escolha a pasta do VODKA</b>, que é a pasta onde fica o <span class="file">vodka.exe</span>.
+    Quando aparecer <i>"PRONTO!"</i>, pode fechar a janela.
+    <div class="tip"><b>💡 Dica</b>Se você colocar esta pasta do Tocaí <b>dentro</b> da pasta do jogo, o instalador acha o VODKA sozinho e nem pergunta.</div>
+  </div>
+</div>
+
+<div class="card step">
+  <div class="big">3</div>
+  <div>
+    <h3 style="margin-top:0">Jogue!</h3>
+    Abra o jogo <b>do jeito que você sempre abre</b>. Não precisa de mais nenhum .bat.
+    O Tocaí liga sozinho junto com o jogo e desliga quando você fecha.
+  </div>
+</div>
+
+<h3>O que o instalador coloca no seu jogo</h3>
+<div class="tree">VODKA\
+├─ plugins\<em>tocai-launcher.asi</em>          ← liga o player quando o jogo abre
+├─ scripts\<em>tocai_keys.luau</em>, <em>tocai_som.luau</em>  ← teclado, som realista, widget
+├─ scripts\<em>tocai_media\</em>               ← ícone e fonte do widget
+├─ scripts\phone_kit\apps\<em>tocai\</em>      ← o app no celular
+└─ mods\<em>tocai\</em>                        ← o player + suas músicas e playlists</div>
+
+<h2 id="usar"><span class="n">3</span>Usando no jogo</h2>
+<div class="flow"><span>📱 Abra o celular</span><i>→</i><span>Toque no app <b>Tocaí</b></span><i>→</i><span>🔎 <b>Buscar</b></span><i>→</i><span>Digite e dê <kbd>Enter</kbd></span><i>→</i><span>▶ Escolha a música</span></div>
+<ol>
+  <li><b>Abra o celular</b> no jogo. O bloco <b>Tocaí</b> aparece na tela inicial.</li>
+  <li>Vá na aba <b>Buscar</b>, escreva o nome da música ou do artista e aperte <kbd>Enter</kbd>.
+      No controle, aperte <b>Y</b> para abrir o teclado na tela.</li>
+  <li>Escolha uma música e ela começa a tocar. O botão <b>⋯</b> ao lado de cada música abre as opções: curtir, tocar a seguir, pôr na fila, salvar em playlist.</li>
+  <li><b>Guarde o celular</b> (segure <kbd>R</kbd>) e a música continua. Quando você abrir o app de novo, ele mostra o que está tocando.</li>
+</ol>
+<p>As abas do app são <b>Início</b>, <b>Buscar</b>, <b>Biblioteca</b> (curtidas, playlists, histórico), <b>Fila</b>, <b>Tocando agora</b>, <b>Som</b> e <b>Apoie o projeto</b>.</p>
+<div class="tip"><b>💡 Um personagem, uma biblioteca</b>Cada personagem tem a própria música, fila e playlists. Quando você troca de personagem, a música de um pausa e a do outro volta de onde parou.</div>
+
+<h2 id="controles"><span class="n">4</span>Controles</h2>
+<h3>Dentro do app</h3>
+<table>
+  <tr><th>Teclado</th><th>Controle</th><th>O que faz</th></tr>
+  <tr><td><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></td><td>Direcional</td><td>Mover a seleção</td></tr>
+  <tr><td><kbd>Enter</kbd></td><td><b>A</b></td><td>Abrir / tocar / começar e terminar de digitar</td></tr>
+  <tr><td><kbd>Esc</kbd> ou <kbd>Backspace</kbd></td><td><b>B</b></td><td>Voltar (na tela inicial, fecha o app)</td></tr>
+  <tr><td>—</td><td><b>X</b></td><td>Curtir a música</td></tr>
+  <tr><td>—</td><td><b>Y</b></td><td>Opções da música · na busca, abre o teclado na tela</td></tr>
+  <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td><b>RB</b> / <b>LB</b></td><td>Próxima aba / aba anterior</td></tr>
+  <tr><td>Segurar <kbd>R</kbd> (meio segundo)</td><td>—</td><td>Fechar o app e guardar o celular</td></tr>
+</table>
+<h3>Com o celular guardado</h3>
+<table>
+  <tr><th>Tecla</th><th>O que faz</th></tr>
+  <tr><td><kbd>F5</kbd></td><td>Música anterior</td></tr>
+  <tr><td><kbd>F6</kbd></td><td>Tocar / pausar</td></tr>
+  <tr><td><kbd>F7</kbd></td><td>Próxima música</td></tr>
+  <tr><td><kbd>F8</kbd></td><td>Abaixar / subir os vidros do carro (o som de fora fica mais alto)</td></tr>
+</table>
+<p>Sempre que a música muda, um aviso aparece no topo da tela por 4 segundos, com a capa e o nome da música.</p>
+
+<h2 id="carro"><span class="n">5</span>Som realista e Bluetooth do carro</h2>
+<table>
+  <tr><th>Situação</th><th>Como soa</th></tr>
+  <tr><td>🚶 A pé</td><td>Sai pelo alto-falante do celular: mais fino e mais baixo com a câmera longe.</td></tr>
+  <tr><td>🚗 No carro</td><td>Conecta no <b>Bluetooth</b> do carro (você ouve o aviso <i>"Bluetooth connected"</i>). O som fica cheio, com grave.</td></tr>
+  <tr><td>🚪 Saiu do carro</td><td>A música continua no carro, abafada, e vai baixando conforme você se afasta. Porta aberta ou vidro abaixado deixa mais alto.</td></tr>
+  <tr><td>👥 Outro personagem</td><td>Se ele deixou música tocando e está perto, você ouve a música dele vindo de onde ele está.</td></tr>
+  <tr><td>⏸ Menu / pausa</td><td>A música pausa junto com o jogo e volta quando você sai do menu.</td></tr>
+</table>
+<div class="warn"><b>📻 O rádio do jogo ligou e o Tocaí parou?</b>No carro com o rádio do jogo ligado, o Tocaí espera. Na roda de rádios, escolha a estação <b>Tocaí BT</b> (ou desligue o rádio) e aperte <kbd>F6</kbd> uma vez. A partir daí o jogo lembra qual é a estação do Tocaí.</div>
+<h3>Aba Som (ajustes)</h3>
+<ul>
+  <li><b>Ouvir pelo:</b> celular ou fones de ouvido. Com fones, o som fica limpo e não conecta no carro.</li>
+  <li><b>Volume do celular</b> e <b>volume do carro</b>.</li>
+  <li><b>Som do carro no talo:</b> <i>Realista (estoura)</i> distorce no volume alto, como uma caixa de verdade. <i>Limpo</i> fica alto sem distorcer.</li>
+  <li><b>Conectar ao entrar no carro:</b> automático, ou só quando você mandar pelo app.</li>
+  <li><b>Desconectar / Conectar ao carro</b> a qualquer momento.</li>
+</ul>
+
+<h2 id="problemas"><span class="n">6</span>Deu problema? Veja aqui</h2>
+
+<details><summary>O app Tocaí não aparece no celular</summary>
+  <ul>
+    <li>Confira se o <b>VISE</b> e o <b>phone-kit</b> estão funcionando. Outros apps do phone-kit aparecem?</li>
+    <li>Rode <span class="file">2 - Instalar Tocai.bat</span> de novo, com o jogo fechado.</li>
+    <li>O VODKA atualizou? Às vezes a atualização apaga mods. Rode o instalador de novo (suas músicas não se perdem).</li>
+  </ul>
+</details>
+
+<details><summary>O app abre, mas a música não toca / fica "carregando"</summary>
+  <ul>
+    <li>Rode <span class="file">1 - Instalar requisitos.bat</span> de novo. Ele também <b>atualiza o yt-dlp</b>, e isso resolve a maioria dos casos, porque o YouTube muda direto.</li>
+    <li>Se aparecer <i>"ffmpeg não encontrado"</i> ou <i>"yt-dlp não instalado"</i> no app, faltou um requisito: rode o passo 1 de novo.</li>
+    <li>Veja o registro do player: <span class="file">VODKA\mods\tocai\daemon.log</span> (as últimas linhas dizem o que deu errado).</li>
+  </ul>
+</details>
+
+<details><summary>O player não liga sozinho quando abro o jogo</summary>
+  <ul>
+    <li>Abra <span class="file">VODKA\mods\tocai\launcher.log</span>. Ele diz se o player foi iniciado ou qual foi o erro (por exemplo, Python não encontrado).</li>
+    <li>O arquivo está lá? <span class="file">VODKA\plugins\tocai-launcher.asi</span>. Se o antivírus apagou, veja o próximo item.</li>
+    <li>Plano B: antes de abrir o jogo, rode <span class="file">VODKA\mods\tocai\Tocai - Iniciar player.bat</span>.</li>
+  </ul>
+</details>
+
+<details><summary>O antivírus reclamou do tocai-launcher.asi</summary>
+  É um falso positivo comum: arquivos <b>.asi</b> são carregados dentro do jogo, e por isso alguns antivírus desconfiam.
+  O código dele é pequeno e está aberto em <span class="file">codigo-fonte\tocai_launcher.c</span>. A única coisa que ele faz é
+  iniciar o player do Tocaí quando o jogo abre. Se preferir, adicione uma exceção para a pasta do VODKA.
+</details>
+
+<details><summary>O som está saindo na caixa errada (fone / TV / caixa de som)</summary>
+  O Tocaí toca na mesma saída de áudio do jogo. Se quiser forçar uma saída, abra <span class="file">VODKA\mods\tocai\daemon\config.json</span>
+  no Bloco de Notas e coloque parte do nome do aparelho, por exemplo: <span class="file">"saida_audio": "headset"</span>.
+</details>
+
+<details><summary>Quero desligar o som realista</summary>
+  No mesmo <span class="file">config.json</span>, coloque <span class="file">"realismo": false</span>.
+</details>
+
+<details><summary>As teclas F5–F8 não funcionam</summary>
+  Elas só funcionam com o <b>celular guardado</b>. Se outro mod usa as mesmas teclas, os dois vão reagir ao mesmo tempo.
+</details>
+
+<h2 id="atualizar"><span class="n">7</span>Atualizar</h2>
+<p>Baixou uma versão nova do Tocaí? Com o jogo fechado, rode <span class="file">2 - Instalar Tocai.bat</span> da versão nova.
+Suas curtidas, playlists e histórico ficam guardados.</p>
+<p>Se o VODKA atualizar e o Tocaí sumir, rode o instalador de novo.</p>
+
+<h2 id="remover"><span class="n">8</span>Desinstalar</h2>
+<p>Rode <span class="file">Desinstalar Tocai.bat</span> com o jogo fechado. Ele pergunta se você quer apagar também as suas músicas e playlists.
+O VISE e o phone-kit continuam instalados, porque outros mods podem usar.</p>
+
+<h2 id="suporte"><span class="n">?</span>Suporte</h2>
+<div class="card">
+  Travou em algum passo, achou um bug ou tem uma ideia? Fale comigo no Discord:
+  <p style="margin:12px 0 4px"><a href="https://discord.com/users/753064617546350633" style="display:inline-flex;align-items:center;gap:8px;background:#5865F2;color:#fff;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:99px">💬 Discord: Valenza.dev</a></p>
+  <span style="color:var(--d);font-size:14px">Se o link não abrir, adicione <b>Valenza.dev</b> como amigo no Discord. Ajuda muito mandar junto as últimas linhas de <span class="file">VODKA\mods\tocai\daemon.log</span> e <span class="file">launcher.log</span>.</span>
+</div>
+
+<h2 id="apoie"><span class="n">💚</span>Apoie o Tocaí</h2>
+<p>O Tocaí é <b>grátis e completo</b>, e vai continuar assim: nada fica bloqueado para quem não doa. Se o mod deixou seu jogo melhor e você quiser ajudar o projeto a continuar, qualquer valor ajuda.
+Os mesmos QR Codes estão no app, na aba <b>Apoie o projeto</b> (no fim do Início, ou apertando <kbd>Tab</kbd> até ela).</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+  <div class="card" style="text-align:center;margin:0">
+    <b style="font-size:18px">💠 Pix</b><br><span style="color:var(--d);font-size:14px">Brasil · qualquer valor</span>
+    <img src="arquivos/app/tocai/img/qr_pix.png" alt="QR Code Pix" style="width:190px;height:190px;display:block;margin:12px auto;border-radius:8px;image-rendering:pixelated">
+    <span style="font-size:13px;color:var(--d)">Chave aleatória:</span><br><span class="file" style="white-space:normal;word-break:break-all">db747dcf-8661-4a8d-9f58-3a9fa579d00b</span>
+  </div>
+  <div class="card" style="text-align:center;margin:0">
+    <b style="font-size:18px">🌎 Ko-fi</b><br><span style="color:var(--d);font-size:14px">Internacional · cartão ou PayPal</span>
+    <img src="arquivos/app/tocai/img/qr_kofi.png" alt="QR Code Ko-fi" style="width:190px;height:190px;display:block;margin:12px auto;border-radius:8px;image-rendering:pixelated">
+    <a href="https://ko-fi.com/valenza" style="display:inline-block;background:#FF5E5B;color:#fff;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:99px">☕ ko-fi.com/valenza</a>
+  </div>
+</div>
+<p style="color:var(--d);font-size:14px">Obrigado a quem já apoiou! 💚</p>
+
+<h2 id="creditos"><span class="n">♥</span>Créditos</h2>
+<div class="card">
+  <ul style="margin:0">
+    <li><b>Tocaí</b>, criado por <b>Valenza.dev</b> (<a href="https://discord.com/users/753064617546350633">Discord</a> · <a href="https://ko-fi.com/valenza">Ko-fi</a>). Versão Roleplay para FiveM: <a href="https://www.youtube.com/watch?v=kCXzrbXTeJ8">vídeo no YouTube</a>.</li>
+    <li><a href="https://github.com/letilav0/VISE">VISE</a>, de letilav0 (licença MIT), que roda scripts no GTA VI.</li>
+    <li><a href="https://github.com/dazacode/phone-kit">phone-kit</a>, de dazacode (licenças MIT/Apache-2.0), que coloca apps no celular do jogo.</li>
+    <li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> e <a href="https://ffmpeg.org">FFmpeg</a>, para buscar e tocar o áudio.</li>
+  </ul>
+</div>
+<p style="color:var(--d);font-size:14px">O Tocaí é um mod feito por fã, sem ligação com a Rockstar Games, o YouTube ou o Spotify. As músicas tocam direto da internet e nada é baixado para redistribuição.</p>
+
+<footer>Tocaí para GTA VI (VODKA + VISE + phone-kit) · Criado por Valenza.dev · Suporte: <a href="https://discord.com/users/753064617546350633">Discord</a> · Apoie: <a href="https://ko-fi.com/valenza">Ko-fi</a></footer>
+</div>
+</body>
+</html>

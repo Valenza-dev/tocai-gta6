@@ -1,0 +1,14 @@
+﻿TOCAI - app de musica para o celular do GTA VI (VODKA)
+Criado por Valenza.dev
+
+>>> Abra o arquivo "LEIA-ME - Tutorial.html" (abre no navegador) para o passo a passo completo. <<<
+
+Resumo rapido (com o jogo FECHADO):
+  1. Clique duas vezes em "1 - Instalar requisitos.bat"  (so na primeira vez)
+  2. Clique duas vezes em "2 - Instalar Tocai.bat"        (escolha a pasta do VODKA se ele pedir)
+  3. Abra o jogo normalmente e procure o app Tocai no celular.
+
+Pastas:
+  arquivos\      o mod (o instalador copia daqui para o jogo)
+  extras\        VISE e phone-kit oficiais, instalados so se voce ainda nao tiver
+  codigo-fonte\  codigo do tocai-launcher.asi (liga o player quando o jogo abre)

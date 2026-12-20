@@ -10,5 +10,5 @@ Resumo rapido (com o jogo FECHADO):
 
 Pastas:
   arquivos\      o mod (o instalador copia daqui para o jogo)
-  extras\        VISE e phone-kit oficiais, instalados so se voce ainda nao tiver
+  extras\        phone-kit oficial (o VISE o instalador baixa do GitHub oficial), so se voce ainda nao tiver
   codigo-fonte\  codigo do tocai-launcher.asi (liga o player quando o jogo abre)

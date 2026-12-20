@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=345, height=603, initial-scale=1">
+<title>Tocaí</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><img src="icon.png" alt=""><div class="brand-t"><span>Tocaí</span><small class="by">por <svg class="dc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Valenza.dev</small></div></div>
+    <span class="hint-r"><b>TAB</b> abas · <b>R</b> sair</span>
+    <div id="conn" class="conn" title="Player">●</div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="views">
+    <!-- INÍCIO -->
+    <section id="v-home" class="view">
+      <h1 id="greet">Boa noite</h1>
+      <div id="home-now"></div>
+      <h2>Sua biblioteca</h2>
+      <div id="home-tiles" class="tiles"></div>
+      <h2>Buscas rápidas</h2>
+      <div id="home-chips" class="chips"></div>
+      <h2 id="home-recent-h">Tocadas recentemente</h2>
+      <div id="home-recent" class="list"></div>
+      <div class="credit-row">
+        <div class="credit"><svg class="dc big" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><div><span>Criado por</span><b>Valenza.dev</b></div></div>
+        <button class="apoie-link" data-act="apoie"><span class="heart">💚</span><span class="al"><small>Gostou?</small><b>Apoie o projeto</b></span></button>
+      </div>
+    </section>
+
+    <!-- BUSCAR -->
+    <section id="v-search" class="view" hidden>
+      <h1>Buscar</h1>
+      <div class="searchbar">
+        <input id="q" type="search" placeholder="Música, artista ou link" autocomplete="off" spellcheck="false">
+        <button id="btn-kbd" class="icon-btn" aria-label="Teclado">⌨</button>
+        <button id="btn-go" class="icon-btn accent" aria-label="Buscar">🔍</button>
+      </div>
+      <p class="hint">A = digitar · Enter = buscar · aceita links do YouTube, Spotify e SoundCloud</p>
+      <div id="search-head"></div>
+      <div id="search-list" class="list"></div>
+    </section>
+
+    <!-- BIBLIOTECA -->
+    <section id="v-lib" class="view" hidden>
+      <h1>Biblioteca</h1>
+      <div class="seg" id="lib-seg">
+        <button data-lib="fav" class="on">Curtidas</button>
+        <button data-lib="pl">Playlists</button>
+        <button data-lib="hist">Histórico</button>
+      </div>
+      <div id="lib-head"></div>
+      <div id="lib-list" class="list"></div>
+    </section>
+
+    <!-- PLAYLIST ABERTA -->
+    <section id="v-pl" class="view" hidden>
+      <div id="pl-head"></div>
+      <div id="pl-list" class="list"></div>
+    </section>
+
+    <!-- FILA -->
+    <section id="v-queue" class="view" hidden>
+      <h1>Fila</h1>
+      <div id="queue-head"></div>
+      <div id="queue-list" class="list"></div>
+    </section>
+
+    <!-- SOM E BLUETOOTH -->
+    <section id="v-som" class="view" hidden>
+      <h1>Som</h1>
+      <div class="som-card">
+        <div class="som-bt"><span id="som-bt-dot" class="dot"></span><span id="som-bt-txt">Bluetooth desligado</span></div>
+        <button id="som-btoff" class="accent-btn">Desconectar do carro</button>
+        <button id="som-bton" class="accent-btn" hidden>Conectar ao carro</button>
+      </div>
+      <h2>Ouvir pelo</h2>
+      <div class="seg"><button data-som="fones" data-v="0">Alto-falante</button><button data-som="fones" data-v="1">Fones de ouvido</button></div>
+      <h2>Conectar ao entrar no carro</h2>
+      <div class="seg"><button data-som="auto" data-v="1">Automático</button><button data-som="auto" data-v="0">Só pelo app</button></div>
+      <p id="som-auto-hint" class="hint" hidden>Sem pareamento automático: dentro do carro, toque em <b>Conectar ao carro</b> aqui em cima.</p>
+      <h2>Som do carro no talo</h2>
+      <div class="seg"><button data-som="estouro" data-v="1">Realista (estoura)</button><button data-som="estouro" data-v="0">Limpo</button></div>
+      <div class="som-row"><span>Volume do celular</span><b id="som-cel-n">50</b></div>
+      <input id="som-cel" class="seek" type="range" min="10" max="100" step="5" value="50" data-key="cel" aria-label="Volume do celular">
+      <div class="som-row"><span>Volume do carro</span><b id="som-carro-n">100</b></div>
+      <input id="som-carro" class="seek" type="range" min="30" max="100" step="5" value="100" data-key="carro" aria-label="Volume do carro">
+      <p class="hint">Saída de áudio: <b id="som-saida">—</b> (a mesma do jogo)</p>
+      <p class="hint">No carro: F8 abaixa/levanta os vidros. O celular só pareia dentro do carro, com o motor ligado.</p>
+      <p class="hint">Fones de ouvido: a música fica no volume do carro e o celular não pareia com carros.</p>
+      <div class="credit-row">
+        <div class="credit"><svg class="dc big" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><div><span>Criado por</span><b>Valenza.dev</b></div></div>
+        <button class="apoie-link" data-act="apoie"><span class="heart">💚</span><span class="al"><small>Gostou?</small><b>Apoie o projeto</b></span></button>
+      </div>
+    </section>
+
+    <!-- APOIE O PROJETO -->
+    <section id="v-apoie" class="view" hidden>
+      <h1>Apoie o Tocaí</h1>
+      <p class="apoie-txt">O Tocaí é <b>grátis e completo</b>, e vai continuar assim. Se ele deixou seu jogo melhor, você pode apoiar o criador com qualquer valor. É só apontar a câmera do <b>seu celular de verdade</b>:</p>
+      <div class="apoie-qrs">
+        <div class="qr-card"><img src="img/qr_pix.png" alt="QR Code Pix"><b>Pix</b><span>Brasil · qualquer valor</span></div>
+        <div class="qr-card"><img src="img/qr_kofi.png" alt="QR Code Ko-fi"><b>Ko-fi</b><span>ko-fi.com/valenza</span></div>
+      </div>
+      <p class="hint">Chave Pix (aleatória):<br><b class="pixkey">db747dcf-8661-4a8d-9f58-3a9fa579d00b</b></p>
+      <button id="apoie-ok" class="accent-btn">Valeu! Voltar</button>
+      <p class="hint">Dúvidas ou suporte: Discord <b>Valenza.dev</b></p>
+    </section>
+
+    <!-- TOCANDO AGORA -->
+    <section id="v-now" class="view now" hidden>
+      <div class="now-art"><img id="np-art" alt=""><div id="np-art-ph" class="ph big">♪</div></div>
+      <div class="np-meta">
+        <div class="np-text">
+          <div id="np-title" class="np-title">Nada tocando</div>
+          <div id="np-author" class="np-author">Escolha uma música</div>
+        </div>
+        <button id="np-fav" class="icon-btn fav" aria-label="Curtir">♡</button>
+      </div>
+      <input id="np-seek" class="seek" type="range" min="0" max="100" step="5" value="0" aria-label="Posição">
+      <div class="times"><span id="np-pos">0:00</span><span id="np-status"></span><span id="np-dur">0:00</span></div>
+      <div class="controls">
+        <button id="np-shuffle" class="ctl small" aria-label="Aleatório">⇄</button>
+        <button id="np-prev" class="ctl" aria-label="Anterior">⏮</button>
+        <button id="np-play" class="ctl play" aria-label="Tocar">▶</button>
+        <button id="np-next" class="ctl" aria-label="Próxima">⏭</button>
+        <button id="np-repeat" class="ctl small" aria-label="Repetir">↻</button>
+      </div>
+      <div class="vol"><span>🔈</span><input id="np-vol" type="range" min="0" max="100" step="5" value="70" aria-label="Volume"><span id="np-vol-n">70</span></div>
+      <div class="np-actions">
+        <button id="np-addpl">＋ Playlist</button>
+        <button id="np-queue">☰ Fila</button>
+        <button id="np-som">🔊 Som</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="mini" class="mini" hidden>
+    <button id="mini-open" class="mini-open">
+      <span class="mini-art"><img id="mini-art" alt=""><span class="ph">♪</span></span>
+      <span class="mini-text"><span id="mini-title" class="t1"></span><span id="mini-author" class="t2"></span></span>
+    </button>
+    <button id="mini-play" class="icon-btn mini-play" aria-label="Tocar">▶</button>
+    <div class="mini-bar"><div id="mini-bar"></div></div>
+  </div>
+
+  <nav id="tabs">
+    <button data-tab="home" class="on" autofocus><span>⌂</span>Início</button>
+    <button data-tab="search"><span>🔍</span>Buscar</button>
+    <button data-tab="lib"><span>▤</span>Biblioteca</button>
+    <button data-tab="queue"><span>☰</span>Fila</button>
+  </nav>
+</div>
+
+<!-- Opções da música -->
+<dialog id="dlg-opts">
+  <div class="dlg-title" id="opts-title"></div>
+  <div class="dlg-sub" id="opts-sub"></div>
+  <div id="opts-list" class="dlg-list"></div>
+  <p class="hint">B = fechar</p>
+</dialog>
+
+<!-- Escolher playlist -->
+<dialog id="dlg-pl">
+  <div class="dlg-title">Adicionar à playlist</div>
+  <div id="pl-pick" class="dlg-list"></div>
+  <div class="newpl">
+    <input id="newpl-name" type="text" placeholder="Nome da nova playlist" maxlength="40">
+    <button id="newpl-kbd" class="icon-btn" aria-label="Teclado">⌨</button>
+  </div>
+  <button id="newpl-go" class="accent-btn">Criar e adicionar</button>
+</dialog>
+
+<!-- Confirmação -->
+<dialog id="dlg-confirm">
+  <div class="dlg-title" id="confirm-text"></div>
+  <div class="dlg-row">
+    <button id="confirm-no">Cancelar</button>
+    <button id="confirm-yes" class="danger">Confirmar</button>
+  </div>
+</dialog>
+
+<!-- Teclado na tela (para quem joga só no controle) -->
+<dialog id="dlg-kbd" class="kbd">
+  <div id="kbd-out" class="kbd-out"></div>
+  <div id="kbd-keys"></div>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<div id="hold" class="hold" hidden>
+  <svg viewBox="0 0 36 36" class="hold-ring"><circle cx="18" cy="18" r="15" class="bg"/><circle cx="18" cy="18" r="15" class="fg" id="hold-fg"/></svg>
+  <span class="hold-key">R</span><span class="hold-txt">Segure para guardar o celular</span>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

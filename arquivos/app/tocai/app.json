@@ -1,0 +1,12 @@
+{
+  "label": "Tocaí",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "files": {
+    "state":   { "paths": ["{mods}/VODKA/mods/tocai/state.json"],   "access": "read" },
+    "library": { "paths": ["{mods}/VODKA/mods/tocai/library.json"], "access": "read" },
+    "search":  { "paths": ["{mods}/VODKA/mods/tocai/search.json"],  "access": "read" },
+    "art":     { "paths": ["{mods}/VODKA/mods/tocai/art.json"],     "access": "read" },
+    "cmd":     { "paths": ["{mods}/VODKA/mods/tocai/cmd.json"],     "access": "write" }
+  }
+}

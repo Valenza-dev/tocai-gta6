@@ -1,0 +1,1 @@
+Scripts Luau do VISE (o instalador copia para VODKA\scripts).

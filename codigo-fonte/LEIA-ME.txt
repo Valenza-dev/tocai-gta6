@@ -1,0 +1,1 @@
+Código do tocai-launcher.asi. Compile com build.bat (Visual Studio com C++).

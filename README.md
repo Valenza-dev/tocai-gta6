@@ -13,7 +13,7 @@
   <a href="../../releases/latest"><b>⬇ Baixar a última versão</b></a> ·
   <a href="#instalação">Instalação</a> ·
   <a href="#suporte">Suporte</a> ·
-  <a href="#apoie-o-projeto">Apoie 💚</a>
+  <a href="#apoie-o-projeto">Apoie 💖</a>
 </p>
 
 ![Telas do Tocaí](docs/telas.jpg)
@@ -21,7 +21,7 @@
 ## O que ele faz
 
 - 🔎 **Busca de verdade:** YouTube, SoundCloud, links e playlists do YouTube e links do Spotify.
-- 💚 **Biblioteca:** curtidas, playlists, histórico e fila. Fica tudo salvo, e cada personagem tem a sua.
+- 💖 **Biblioteca:** curtidas, playlists, histórico e fila. Fica tudo salvo, e cada personagem tem a sua.
 - 📱 **Celular no bolso:** a música continua tocando com o celular guardado.
 - 🚗 **Bluetooth do carro:** entrou no carro, a música sai pelo som dele, com grave e até estourando no talo.
 - 🎧 **Som realista:** alto-falante do celular, carro de porta aberta, eco em garagem e túnel, som abafado debaixo d'água.

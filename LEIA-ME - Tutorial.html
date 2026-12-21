@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tocaí — Tutorial de instalação e uso</title>
 <style>
-  :root { --g:#1DB954; --g2:#1ed760; --pk:#E5307C; --bg:#121212; --s:#181818; --s2:#222; --t:#fff; --d:#b3b3b3; --line:rgba(255,255,255,.09); --warn:#f5b301; --bad:#ff6b6b; }
+  :root { --g:#FF4F95; --g2:#FF77AE; --pk:#E5307C; --bg:#120E17; --s:#1A1421; --s2:#251D2E; --t:#fff; --d:#BDB2CA; --line:rgba(255,255,255,.09); --warn:#f5b301; --bad:#ff6b6b; }
   * { box-sizing:border-box }
   body { margin:0; background:var(--bg); color:var(--t); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif }
   a { color:var(--g2) }
   .wrap { max-width:880px; margin:0 auto; padding:32px 22px 80px }
   header { display:flex; gap:20px; align-items:center; padding:28px; border-radius:18px;
-           background:linear-gradient(135deg,#7a3ce833,#e5307c22 40%,#18181800 70%),var(--s); border:1px solid var(--line) }
-  header img { width:88px; height:88px; border-radius:20px; box-shadow:0 8px 30px #1db95455 }
+           background:linear-gradient(135deg,#7a3ce833,#e5307c22 40%,#1a142100 70%),var(--s); border:1px solid var(--line) }
+  header img { width:88px; height:88px; border-radius:20px; box-shadow:0 8px 30px #ff4f9555 }
   header h1 { margin:0; font-size:38px; letter-spacing:-.5px }
   header p { margin:4px 0 0; color:var(--d) }
   nav { margin:22px 0 8px; display:flex; flex-wrap:wrap; gap:8px }
   nav a { text-decoration:none; color:var(--t); background:var(--s2); border:1px solid var(--line); padding:6px 12px; border-radius:99px; font-size:14px }
   nav a:hover { border-color:var(--g) }
   h2 { margin:46px 0 12px; font-size:26px; display:flex; align-items:center; gap:10px }
-  h2 .n { background:var(--g); color:#000; font-size:15px; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; flex:none }
+  h2 .n { background:linear-gradient(135deg,#A66BFF,#FF4F95 60%,#FF8A5C); color:#fff; font-size:15px; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; flex:none }
   h3 { margin:26px 0 6px; font-size:19px }
   .card { background:var(--s); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:14px 0 }
   .step { display:grid; grid-template-columns:54px 1fr; gap:16px; align-items:start }
@@ -31,7 +31,7 @@
   th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top }
   th { color:var(--d); font-weight:600; font-size:14px }
   .tip, .warn, .bad { border-radius:12px; padding:12px 16px; margin:14px 0; border:1px solid }
-  .tip { background:#1db95414; border-color:#1db95455 }
+  .tip { background:#ff4f9514; border-color:#ff4f9555 }
   .warn { background:#f5b30112; border-color:#f5b30155 }
   .bad { background:#ff6b6b12; border-color:#ff6b6b55 }
   .tip b:first-child, .warn b:first-child, .bad b:first-child { display:block; margin-bottom:2px }
@@ -66,7 +66,7 @@
 <nav>
   <a href="#oque">O que é</a><a href="#precisa">O que precisa</a><a href="#instalar">Instalar</a><a href="#usar">Usar no jogo</a>
   <a href="#controles">Controles</a><a href="#carro">Som e carro</a><a href="#problemas">Problemas</a><a href="#atualizar">Atualizar</a>
-  <a href="#remover">Desinstalar</a><a href="#suporte">Suporte</a><a href="#apoie">💚 Apoie</a><a href="#creditos">Créditos</a>
+  <a href="#remover">Desinstalar</a><a href="#suporte">Suporte</a><a href="#apoie">💖 Apoie</a><a href="#creditos">Créditos</a>
 </nav>
 
 <h2 id="oque"><span class="n">?</span>O que é o Tocaí</h2>
@@ -74,18 +74,18 @@
 SoundCloud e ela toca no jogo, como um Spotify. Guardou o celular? A música continua tocando.</p>
 <div class="feat">
   <div><b>🔎 Busca de verdade</b><span>YouTube, SoundCloud, links e playlists do YouTube e links do Spotify.</span></div>
-  <div><b>💚 Biblioteca</b><span>Curtidas, playlists, histórico e fila. Fica tudo salvo, e cada personagem tem a sua.</span></div>
+  <div><b>💖 Biblioteca</b><span>Curtidas, playlists, histórico e fila. Fica tudo salvo, e cada personagem tem a sua.</span></div>
   <div><b>🚗 Bluetooth do carro</b><span>Entrou no carro, a música sai pelo som dele, com grave e até estourando no talo.</span></div>
   <div><b>🎧 Som realista</b><span>Celular no bolso, carro de porta aberta, eco em garagem e túnel, som abafado debaixo d'água.</span></div>
   <div><b>⏯ Atalhos</b><span>Passe, volte e pause a música sem abrir o celular (<kbd>F5</kbd> <kbd>F6</kbd> <kbd>F7</kbd>).</span></div>
   <div><b>⚡ Automático</b><span>Abriu o jogo, o Tocaí liga sozinho. Fechou o jogo, ele desliga.</span></div>
 </div>
 
-<div class="card" style="border-color:#1db95466;background:linear-gradient(135deg,#1db9541f,#18181800 70%),var(--s)">
+<div class="card" style="border-color:#ff4f9566;background:linear-gradient(135deg,#a66bff26,#1a142100 70%),var(--s)">
   <b style="font-size:18px">🎮 Também tem Tocaí no GTA V Roleplay (FiveM)</b>
   <p style="margin:6px 0 10px">O Tocaí nasceu como mod de <b>Roleplay para FiveM</b> (QBX), também criado por Valenza.dev. Lá ele tem recursos de servidor,
   como caixa de som 3D, música sincronizada entre jogadores e modo DJ. Quer conhecer a versão Roleplay e ver o que esperar quando o GTA VI tiver RP?</p>
-  <a href="https://www.youtube.com/watch?v=kCXzrbXTeJ8" style="display:inline-block;background:var(--g);color:#000;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:99px">▶ Ver o vídeo da versão FiveM</a>
+  <a href="https://www.youtube.com/watch?v=kCXzrbXTeJ8" style="display:inline-block;background:linear-gradient(135deg,#A66BFF,#FF4F95 60%,#FF8A5C);color:#fff;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:99px">▶ Ver o vídeo da versão FiveM</a>
 </div>
 
 <h2 id="precisa"><span class="n">1</span>O que você precisa ter</h2>
@@ -255,7 +255,7 @@ O VISE e o phone-kit continuam instalados, porque outros mods podem usar.</p>
   <span style="color:var(--d);font-size:14px">Se o link não abrir, adicione <b>Valenza.dev</b> como amigo no Discord. Ajuda muito mandar junto as últimas linhas de <span class="file">VODKA\mods\tocai\daemon.log</span> e <span class="file">launcher.log</span>.</span>
 </div>
 
-<h2 id="apoie"><span class="n">💚</span>Apoie o Tocaí</h2>
+<h2 id="apoie"><span class="n">💖</span>Apoie o Tocaí</h2>
 <p>O Tocaí é <b>grátis e completo</b>, e vai continuar assim: nada fica bloqueado para quem não doa. Se o mod deixou seu jogo melhor e você quiser ajudar o projeto a continuar, qualquer valor ajuda.
 Os mesmos QR Codes estão no app, na aba <b>Apoie o projeto</b> (no fim do Início, ou apertando <kbd>Tab</kbd> até ela).</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
@@ -270,7 +270,7 @@ Os mesmos QR Codes estão no app, na aba <b>Apoie o projeto</b> (no fim do Iníc
     <a href="https://ko-fi.com/valenza" style="display:inline-block;background:#FF5E5B;color:#fff;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:99px">☕ ko-fi.com/valenza</a>
   </div>
 </div>
-<p style="color:var(--d);font-size:14px">Obrigado a quem já apoiou! 💚</p>
+<p style="color:var(--d);font-size:14px">Obrigado a quem já apoiou! 💖</p>
 
 <h2 id="creditos"><span class="n">♥</span>Créditos</h2>
 <div class="card">

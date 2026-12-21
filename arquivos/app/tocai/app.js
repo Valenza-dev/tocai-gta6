@@ -701,10 +701,25 @@
       nativeKeys = true;
       try { window.phone.emit('tocai.native_keys', true); } catch (_) {}
     }
-    const dir = m.t === 'pad' ? m.b : m.t === 'key' ? ({ 37: 'left', 38: 'up', 39: 'right' })[m.vk] : null;
+    const dir = m.t === 'pad' ? m.b : m.t === 'key' ? ({ 37: 'left', 38: 'up', 39: 'right', 40: 'down' })[m.vk] : null;
     if (!dir || document.querySelector('.pk-editing') || window.phone.raw) return;
     const before = performance.now() - focusAt < 30 ? prevFocus : lastFocus;
     if (!before) return;
+    if (dir === 'down') {
+      // no Início o cálculo do SDK pula blocos (ex.: "Tocando agora" -> "Sua biblioteca"):
+      // vai sempre para a próxima linha logo abaixo, no item mais alinhado à esquerda
+      if (before.closest('dialog') || !before.closest('#v-home')) return;
+      const b = before.getBoundingClientRect();
+      const els = [...$('v-home').querySelectorAll('button,input')].filter((e) => e.getClientRects().length && !e.disabled);
+      const below = els.map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.height && r.top >= b.bottom - 2);
+      if (!below.length) return;
+      const top = Math.min(...below.map(([, r]) => r.top));
+      const row = below.filter(([, r]) => r.top <= top + 6);
+      row.sort((x, y) => Math.abs(x[1].left - b.left) - Math.abs(y[1].left - b.left));
+      const t = row[0][0];
+      if (t !== lastFocus) forceFocus(t);
+      return;
+    }
     if (dir === 'up') {
       if (before.closest('dialog')) return;
       // de uma aba para cima: mini player primeiro, senão o último item visível da tela

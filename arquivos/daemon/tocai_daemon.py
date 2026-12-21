@@ -713,6 +713,8 @@ class Daemon:
         self.scene = None
         som = read_json(self.som_path, {}) or {}
         self.key_seq = int((som.get("k") or {}).get("seq", 0))  # atalhos antigos não valem
+        # F5/F6/F7 só valem depois que o jogador deu play pelo app nesta sessão (não começa música do nada)
+        self.app_played = False
         self.hb_t = (som.get("hb") or {}).get("t")  # sinal de vida do jogo: o que já estava no arquivo não conta
         self.bg = {}  # perfil -> Stream do outro personagem que continua tocando
         self.som_cfg_path = os.path.join(data_dir, "som.json")
@@ -1072,9 +1074,13 @@ class Daemon:
         if int(k.get("seq", 0)) > self.key_seq:
             self.key_seq = int(k.get("seq", 0))
             op = k.get("op")
-            if op in ("prev", "next", "toggle", "resume", "pause"):
+            # F5/F6/F7 só mexem em música que está tocando (e já foi iniciada pelo app nesta sessão).
+            # Pausada ou parada, só o app volta a tocar: essas teclas também abrem menus de outros mods.
+            if op in ("prev", "next", "toggle", "resume") and (not self.app_played or self.status not in ("playing", "loading")):
+                log.info("atalho %s ignorado: %s", op, "música pausada" if self.app_played else "ainda não tocou nada pelo app")
+            elif op in ("prev", "next", "toggle", "resume", "pause"):
                 log.info("atalho %s", op)
-                self.handle({"op": op})
+                self.handle({"op": "pause" if op == "toggle" else op})
                 self.state_dirty = True
         a = som.get("a")
         if isinstance(a, dict) and a != self.scene:
@@ -1170,14 +1176,14 @@ class Daemon:
         bg = ",".join(sorted(pid for pid, st in self.bg.items() if st.alive() and not st.paused))
         fb = ",".join(sorted(pid for pid in self.bg if self.fones(pid)))
         auto = bool(self.som_cfg.get("auto", True))
-        sig = (t.get("k"), playing, self.status, self.art_file, bg, self.bt_off_seq, self.bt_on_seq, self.fones(), fb, auto)
+        sig = (t.get("k"), playing, self.status, self.art_file, bg, self.bt_off_seq, self.bt_on_seq, self.fones(), fb, auto, self.app_played)
         if sig == self.np_sig:
             return
         self.np_sig = sig
         self._np_seq = getattr(self, "_np_seq", 0) + 1
         np_ = {"seq": self._np_seq, "title": t.get("title", ""), "author": t.get("author", ""),
                "playing": playing, "status": self.status, "art": self.art_file,
-               "bg": bg, "bt_off": self.bt_off_seq, "bt_on": self.bt_on_seq, "fones": self.fones(), "fb": fb, "auto": auto}
+               "bg": bg, "bt_off": self.bt_off_seq, "bt_on": self.bt_on_seq, "fones": self.fones(), "fb": fb, "auto": auto, "armed": self.app_played}
         fields = ", ".join(f"{k} = {lua_value(v)}" for k, v in np_.items())
         src = ("-- Gerado pelo tocai_daemon.py: o que está tocando agora (lido pelo widget do tocai_som.luau).\n"
                f"local NP = {{ {fields} }}\n"
@@ -1404,6 +1410,12 @@ class Daemon:
                 self.handle(c)
             except Exception as e:
                 log.exception("comando %s: %s", c.get("op"), e)
+            if not self.app_played and c.get("op") in ("play", "playShuffled", "toggle", "resume", "next", "prev", "jump") \
+                    and self.track and not self.paused:
+                self.app_played = True
+                log.info("tocou pelo app: atalhos F5/F6/F7 liberados")
+                self.np_sig = None
+                self.write_np()
             self.state_dirty = True
 
     def handle(self, c):

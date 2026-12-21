@@ -534,6 +534,10 @@ local function keys()
 					windows[k] = if down then true else nil
 					show_widget(if down then "Vidros abaixados" else "Vidros fechados")
 				end
+			elseif np.armed ~= true or (np.playing ~= true and np.status ~= "loading") then
+				-- os atalhos só mexem em música tocando; pausada ou parada, só o app volta a tocar
+				-- (F5-F7 também abrem menus de outros mods, então nunca começam música do nada)
+				show_widget(if np.armed == true then "Música pausada: continue pelo app" else "Abra o Tocaí no celular e dê play primeiro")
 			elseif op == "toggle" and in_car_prev and mode_prev == "yield" then
 				-- F6 com o rádio do jogo ligado: esta estação passa a ser a do Tocaí
 				bt_idx = last_idx
@@ -543,8 +547,8 @@ local function keys()
 				send_key("resume")
 				show_widget("Tocaí BT conectado")
 			else
-				send_key(op)
-				show_widget(if op == "next" then "Próxima" elseif op == "prev" then "Anterior" else "")
+				send_key(if op == "toggle" then "pause" else op)
+				show_widget(if op == "next" then "Próxima" elseif op == "prev" then "Anterior" else "Pausado")
 			end
 		end
 	end
@@ -603,7 +607,7 @@ local function game_state(t: number)
 			end
 		end
 	else
-		if reload_done then show_widget(if np.title ~= "" then "Música pausada - F6 continua" else nil) end
+		if reload_done then show_widget(if np.title ~= "" and np.armed == true then "Música pausada - continue pelo app" else nil) end
 		fade_since, reload_done = nil, false
 	end
 	if t - hb_at > 0.4 then

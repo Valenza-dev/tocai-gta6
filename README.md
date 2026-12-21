@@ -25,7 +25,7 @@
 - 📱 **Celular no bolso:** a música continua tocando com o celular guardado.
 - 🚗 **Bluetooth do carro:** entrou no carro, a música sai pelo som dele, com grave e até estourando no talo.
 - 🎧 **Som realista:** alto-falante do celular, carro de porta aberta, eco em garagem e túnel, som abafado debaixo d'água.
-- ⏯ **Atalhos:** <kbd>F5</kbd> volta, <kbd>F6</kbd> pausa, <kbd>F7</kbd> passa, <kbd>F8</kbd> abaixa os vidros do carro, sem abrir o celular.
+- ⏯ **Atalhos:** com a música tocando, <kbd>F5</kbd> volta, <kbd>F6</kbd> pausa e <kbd>F7</kbd> passa, sem abrir o celular. <kbd>F8</kbd> abaixa os vidros do carro. Eles nunca começam música sozinhos: pausou, volte a tocar pelo app.
 - ⚡ **Automático:** abriu o jogo, o Tocaí liga sozinho. Fechou o jogo, ele desliga.
 
 ## Requisitos
@@ -58,7 +58,7 @@ O passo a passo completo, com controles e solução de problemas, está no **`LE
 | <kbd>Esc</kbd> / <kbd>Backspace</kbd> | B | Voltar |
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | RB / LB | Trocar de aba |
 | Segurar <kbd>R</kbd> | — | Guardar o celular |
-| <kbd>F5</kbd> <kbd>F6</kbd> <kbd>F7</kbd> | — | Anterior / pausar / próxima (celular guardado) |
+| <kbd>F5</kbd> <kbd>F6</kbd> <kbd>F7</kbd> | — | Anterior / pausar / próxima (celular guardado, só com música tocando) |
 
 ## Também tem para GTA V Roleplay (FiveM)
 

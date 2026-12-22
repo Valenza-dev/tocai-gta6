@@ -728,6 +728,8 @@ class Daemon:
         self.bt_off_seq = 0
         self.bt_on_seq = 0
         self.bt_on = None  # pareado com um carro? (para o bipe)
+        self.bt_heard = None  # último estado anunciado pelo aviso sonoro
+        self.bt_pend = None   # (estado, desde, personagem) esperando firmar
         self.out_dev = None          # None = padrão do Windows (WAVE_MAPPER)
         self.dev_cfg = DEVICE_CFG[0]  # "" = igual ao jogo
         self.out_dev_name = "padrão do Windows"
@@ -1086,16 +1088,46 @@ class Daemon:
         if isinstance(a, dict) and a != self.scene:
             bt = bool(a.get("bt"))
             same_char = (self.scene or {}).get("c") == a.get("c")
-            if self.bt_on is not None and bt != self.bt_on and same_char:
-                log.info("Bluetooth: %s", "conectado ao carro" if bt else "desconectado")
-                if self.realism:
-                    self.chime(up=bt)
+            if not same_char:
+                # trocou de personagem: o estado do novo vira a referência, sem aviso
+                # (cada personagem só ouve o aviso do próprio celular, depois da troca)
+                self.bt_heard, self.bt_pend = bt, None
+            elif self.bt_on is not None and bt != self.bt_on:
+                # o aviso só toca quando o estado firmar (ver bt_tick): com Jason e Lucia no
+                # mesmo carro o pareamento oscila por um instante e tocava duas vezes
+                self.bt_pend = (bt, time.time(), a.get("c"))
             if self.bt_on != bt or (self.scene or {}).get("m") != a.get("m") or (self.scene or {}).get("blk") != a.get("blk"):
                 self.state_dirty = True
             self.bt_on = bt
             self.scene = a
             with self.lock:
                 self.apply_scene()
+
+    BT_SETTLE = 1.2   # s que o Bluetooth precisa ficar no mesmo estado para o aviso tocar
+
+    def bt_tick(self):
+        """Toca "conectado/desconectado" uma vez só, para o personagem que você está jogando,
+        quando o estado ficar estável e for diferente do último aviso."""
+        p = getattr(self, "bt_pend", None)
+        if not p:
+            return
+        bt, since, ch = p
+        if (self.scene or {}).get("c") != ch:
+            self.bt_pend = None  # trocou de personagem no meio: nada a avisar
+            return
+        if bool((self.scene or {}).get("bt")) != bt:
+            self.bt_pend = None  # voltou ao que era: oscilação, sem aviso
+            return
+        now = time.time()
+        if now - since < self.BT_SETTLE:
+            return
+        self.bt_pend = None
+        if self.bt_heard == bt:
+            return  # já avisado (ex.: desconectou e reconectou rápido)
+        self.bt_heard = bt
+        log.info("Bluetooth: %s", "conectado ao carro" if bt else "desconectado")
+        if self.realism:
+            self.chime(up=bt)
 
     def chime(self, up=True):
         """Aviso do rádio do carro: bipe + voz "Bluetooth connected/disconnected" (daemon/sons/*.wav),
@@ -1622,6 +1654,7 @@ class Daemon:
             self.poll_commands()
             self.poll_world()
             self.poll_som()
+            self.bt_tick()
             if self.game_paused() != getattr(self, "_gp", False):
                 with self.lock:
                     self.apply_scene()

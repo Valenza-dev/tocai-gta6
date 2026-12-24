@@ -4,8 +4,9 @@
 -- efeito na música (volume pela distância, lado esquerdo/direito, abafado, timbre de celular ou de carro).
 --   * A pé: o som sai do celular do personagem e fica mais baixo com a câmera longe.
 --   * Bluetooth: o celular só pareia DENTRO do carro (motor ligado). Saindo do carro com música tocando,
---     ela continua nas caixas dele (abafada; porta/vidro aberto = mais clara) até você se afastar ~30 m,
---     desparear pelo app ou o carro ser destruído. Saindo com a música parada, o Bluetooth desliga.
+--     e o motor ligado, ela continua nas caixas dele (abafada; porta/vidro aberto = mais clara) até você se afastar ~30 m,
+--     desparear pelo app, o motor desligar ou o carro ser destruído. Quem decide é o MOTOR: saiu e deixou
+--     ligado, continua conectado (mesmo com a música parada); motor desligado, a música vai para o celular.
 --   * Um carro, uma música: se o carro está pareado com o celular do outro personagem (tocando),
 --     a sua música espera; desconecte pelo app (Som > Desconectar) para o seu celular parear.
 --     Se o rádio do jogo estiver ligado numa estação, o Tocaí dá a vez (pausa). Escolha a estação
@@ -22,6 +23,7 @@ local N = vise.native
 local ROT_ORDER = 2
 local SCENE_EVERY = 0.1
 local BT_RANGE = 30          -- metros: além disso o carro "desconecta"
+local ENGINE_SETTLE = 0.8    -- segundos com o motor desligado até desconectar (ignora oscilação ao sair)
 local OTHER_RANGE = 45       -- metros: além disso não se ouve o outro personagem
 local WIDGET_SECS = 4.0
 local KEYS = { [0x74] = "prev", [0x75] = "toggle", [0x76] = "next", [0x77] = "windows" } -- F5, F6, F7, F8
@@ -220,6 +222,14 @@ local function engine_on(v): boolean
 	return on
 end
 
+-- há quanto tempo o motor deste carro está desligado (0 = ligado)
+local off_veh: any, off_since = nil, 0
+local function engine_off_for(v, t: number): number
+	if engine_on(v) then off_veh = nil return 0 end
+	if off_veh ~= v then off_veh, off_since = v, t end
+	return math.max(t - off_since, 0.001) -- nunca 0: 0 quer dizer ligado
+end
+
 local function dist3(ax: number, ay: number, az: number, bx: number, by: number, bz: number): number
 	return math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2 + (az - bz) ^ 2)
 end
@@ -351,13 +361,16 @@ local function scene(t: number)
 		pair[me] = nil -- de fones o celular não fica no Bluetooth do carro
 		note = "Fones de ouvido - Bluetooth do carro desconectado"
 	end
+	local veh_off = 0
+	if in_car then veh_off = engine_off_for(veh, t) end
 	local other_owns = in_car and other.char ~= 0 and pair[other.char] == veh and other_playing()
 	if fones then
 		m = "fone" -- a música está nos fones: sem carro, sem rádio, sem 3D
 	elseif in_car and other_owns then
 		m = "busy" -- este carro está tocando a música do outro personagem
 		d, pan, beh = rel(px, py, pz)
-	elseif in_car and veh ~= block_veh and (np.auto ~= false or allow_veh == veh or pair[me] == veh) and engine_on(veh) then
+	elseif in_car and veh ~= block_veh and (np.auto ~= false or allow_veh == veh or pair[me] == veh)
+		and (veh_off == 0 or (pair[me] == veh and veh_off < ENGINE_SETTLE)) then
 		if pair[me] ~= veh then
 			pair[me] = veh
 			if other.char ~= 0 and pair[other.char] == veh then pair[other.char] = nil end
@@ -369,8 +382,14 @@ local function scene(t: number)
 		note = "Motor desligado - Bluetooth desconectado"
 	end
 
-	if not in_car and in_car_prev and pair[me] and not np.playing then
-		pair[me] = nil -- saiu do carro com a música parada: o celular não fica conectado
+	if not in_car and pair[me] then
+		if in_car_prev then
+			vise.log("[tocai] saiu do carro com o motor " .. (if engine_on(pair[me]) then "ligado: Bluetooth continua" else "desligado"))
+		end
+		if engine_off_for(pair[me], t) >= ENGINE_SETTLE then
+			pair[me] = nil
+			note = "Motor desligado - tocando no celular"
+		end
 	end
 	if m == "foot" and not in_car and pair[me] and not fones then
 		local cx, cy, cz = coords(pair[me])

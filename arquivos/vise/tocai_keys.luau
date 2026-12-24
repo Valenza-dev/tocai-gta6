@@ -7,6 +7,9 @@
 --   {t = "key", vk = 38, ch = ""}   -> o SDK da página move o foco, aperta (Enter), volta (Esc/Backspace)
 --                                      e digita em campos de texto.
 -- Segurar R (0,5 s) fecha o app e guarda o celular.
+-- Modo de digitação: com um campo de texto ativo a página avisa ("tocai.typing", repetido a cada
+-- 0,4 s) e as teclas de letra deixam de mexer o personagem. Fora do campo ele anda normalmente.
+-- Ctrl+V no campo manda "tocai.paste" para a página, que pede o texto copiado ao player.
 -- Se a página avisar que já recebe o teclado do plugin (evento "tocai.native_keys"), a ponte desliga
 -- para não duplicar teclas (o segurar R continua).
 
@@ -15,6 +18,31 @@ local HOLD_R = 0.5          -- segundos segurando R para guardar o celular
 local VK_R = 0x52
 -- ação "voltar" do jogo (GAME_MENU / SCRIPT_PAD / FRONTEND), a mesma lista do scripts/lib/ui_kit_game.luau
 local BACK = { 0x308588E6, 0x22A3B800, 0x156F7119 }
+
+-- Comandos do jogo desligados enquanto se digita (mesmos códigos de scripts/lib/ui_kit_game.luau).
+local BLOCK_TYPING = {
+	0xD9D0E1C0, 0x8FFC75D6, 0xCEFD9220, -- pular, correr, entrar no veículo
+	0x07CE1E61, 0xF84FA74F, 0xB2F377E8, 0xE30CD707, -- atirar, mirar, soco, recarregar
+	0xDE794E3E, 0xDB096B85, 0x06052D11, -- cobertura, agachar, mergulhar
+	0x7DCA9C75, 0xB73BCA77, 0xF19BE385, 0xF6BB7378, 0x424BD2D2, -- falar, contexto, interagir
+	0x9469BE68, 0xCEE12B50, 0xD0842EDF, 0xF78D7337, -- sacar arma, habilidade, trocar arma
+	0x7F8D09B8, 0x9959A6F0, 0xF8982F00, 0xF63A17F9, 0x26A18F47, 0x09A92B8B, -- câmera, trava de mira
+	0x972F8D1E, 0x0F39B3D4, 0x580C4473, 0xAC4BD4F1, -- troca de personagem, radar, HUD, roda de armas
+	0xFEFAB9B4, 0x63A0D258, 0x65D24C98, 0xF1301666, 0x22E0F7E7, 0x9785CE13, 0x889A626F, -- sair do carro, buzina, freio de mão, farol, rádio, arma do carro
+}
+-- V abre o mapa (botão View): todos os comandos ligados a mapa, radar e menu de pausa. Os nomes foram
+-- conferidos na tabela de comandos do game_scarlett_master.exe 1.0.2.1.
+local BLOCK_MAP = {
+	"INPUT_MAP", "INPUT_FRONTEND_SELECT", "INPUT_GAME_MENU_SELECT", "INPUT_SCRIPT_SELECT", "INPUT_PLAYER_MENU",
+	"INPUT_MULTIPLAYER_INFO", "INPUT_REVEAL_HUD", "INPUT_EXPAND_RADAR", "INPUT_REGULAR_RADAR", "INPUT_SIMPLE_RADAR",
+	"INPUT_FRONTEND_PAUSE", "INPUT_FRONTEND_PAUSE_ALTERNATE", "INPUT_GAME_MENU_OPTION",
+}
+for _, n in BLOCK_MAP do table.insert(BLOCK_TYPING, vise.joaat(n)) end
+-- só a pé: andar (MOVE_LR/UD) e olhar (LOOK_LR/UD, teclas I/J/K/L). Dirigindo, volante, acelerador e câmera ficam livres.
+local BLOCK_ON_FOOT = { 0x4D8FB4C1, 0xFDA83190, vise.joaat("INPUT_LOOK_LR"), vise.joaat("INPUT_LOOK_UD") }
+local TYPING_TTL = 1.2      -- sem aviso da página por este tempo, solta o personagem sozinho
+local TYPING_TAIL = 0.2     -- a tecla que encerra a digitação não vira comando do jogo
+local typing_until = 0
 
 local open_app: string? = nil
 local native = false
@@ -35,6 +63,7 @@ local TYPE: { [number]: { string } } = {
 	[0x20] = { " ", " " },
 	[0xBD] = { "-", "_" }, [0xBE] = { ".", ">" }, [0xBC] = { ",", "<" },
 	[0xDE] = { "'", "\"" }, [0x6D] = { "-", "-" }, [0x6E] = { ".", "." },
+	[0xBF] = { "/", "?" }, [0xC1] = { "/", "?" }, [0x6F] = { "/", "/" }, [0xBB] = { "=", "+" }, -- links
 }
 do
 	local lower, upper = "abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -67,11 +96,20 @@ vise.events.on("phone_kit.to_host", function(msg)
 		reset_keys() -- não repassa a tecla que abriu o app
 	elseif msg.t == "close" then
 		open_app = nil
+		typing_until = 0
 		table.clear(held)
 	end
 end)
 
 vise.events.on("phone_kit.app", function(msg)
+	if type(msg) == "table" and msg.name == "tocai.typing" then
+		local t = vise.time.clock()
+		if msg.v == true and open_app then
+			typing_until = t + TYPING_TTL
+		else
+			typing_until = math.min(typing_until, t + TYPING_TAIL)
+		end
+	end
 	if type(msg) == "table" and msg.name == "tocai.native_keys" then
 		if not native then vise.log("[tocai] teclado do phone-kit ativo; ponte de teclado desligada") end
 		native = true
@@ -135,15 +173,36 @@ local function step_put_away(t: number)
 	end
 end
 
+-- Desliga os comandos por um frame (precisa repetir a cada frame; parou de chamar, tudo volta).
+local function block_controls()
+	for _, h in BLOCK_TYPING do
+		pcall(vise.native.call, "PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, h, false)
+	end
+	local okp, ped = pcall(vise.native.call, "PLAYER::PLAYER_PED_ID", "->h")
+	if okp and ped then
+		local okv, in_car = pcall(vise.native.call, "PED::IS_PED_IN_ANY_VEHICLE", "h,b->b", ped, false)
+		if okv and in_car == true then return end
+	end
+	for _, h in BLOCK_ON_FOOT do
+		pcall(vise.native.call, "PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, h, false)
+	end
+end
+
 vise.on_tick(function()
 	local t = vise.time.clock()
 
 	step_put_away(t)
 
 	if not open_app then return end
+	local typing = t < typing_until
+	if typing then block_controls() end
 
 	-- segurar R = sair do celular (vale mesmo com o teclado nativo do phone-kit)
-	if vise.input.is_key_down(VK_R) then
+	-- (digitando, R é só uma letra)
+	if typing then
+		if r_since and not r_fired then hold_ui(0, t, true) end
+		r_since, r_fired = nil, vise.input.is_key_down(VK_R)
+	elseif vise.input.is_key_down(VK_R) then
 		if not r_fired then
 			r_since = r_since or t
 			local prog = (t - (r_since :: number)) / HOLD_R
@@ -172,7 +231,13 @@ vise.on_tick(function()
 	local shift = vise.input.is_key_down(0x10)
 	local ctrl = vise.input.is_key_down(0x11) or vise.input.is_key_down(0x12)
 	for vk, ch in TYPE do
-		if edge(vk, t) and not ctrl then send(vk, if shift then ch[2] else ch[1]) end
+		if edge(vk, t) then
+			if not ctrl then
+				send(vk, if shift then ch[2] else ch[1])
+			elseif vk == 0x56 and vise.input.is_key_down(0x11) and not vise.input.is_key_down(0x12) then
+				vise.events.emit("phone_kit.to_page", { name = "tocai.paste", v = true })
+			end
+		end
 	end
 end)
 

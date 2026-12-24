@@ -22,8 +22,9 @@
 
 - 🔎 **Busca de verdade:** YouTube, SoundCloud, links e playlists do YouTube e links do Spotify.
 - 💖 **Biblioteca:** curtidas, playlists, histórico e fila. Fica tudo salvo, e cada personagem tem a sua.
+- 📋 **Digitar e colar:** <kbd>Ctrl</kbd>+<kbd>V</kbd> cola links na busca, e as letras não mexem o personagem enquanto você digita.
 - 📱 **Celular no bolso:** a música continua tocando com o celular guardado.
-- 🚗 **Bluetooth do carro:** entrou no carro, a música sai pelo som dele, com grave e até estourando no talo.
+- 🚗 **Bluetooth do carro:** entrou no carro, a música sai pelo som dele, com grave e até estourando no talo. Saiu e deixou o carro ligado, ela continua tocando nele.
 - 🎧 **Som realista:** alto-falante do celular, carro de porta aberta, eco em garagem e túnel, som abafado debaixo d'água.
 - ⏯ **Atalhos:** com a música tocando, <kbd>F5</kbd> volta, <kbd>F6</kbd> pausa e <kbd>F7</kbd> passa, sem abrir o celular. <kbd>F8</kbd> abaixa os vidros do carro. Eles nunca começam música sozinhos: pausou, volte a tocar pelo app.
 - ⚡ **Automático:** abriu o jogo, o Tocaí liga sozinho. Fechou o jogo, ele desliga.
@@ -57,6 +58,7 @@ O passo a passo completo, com controles e solução de problemas, está no **`LE
 | <kbd>Enter</kbd> | A | Abrir / tocar |
 | <kbd>Esc</kbd> / <kbd>Backspace</kbd> | B | Voltar |
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | RB / LB | Trocar de aba |
+| <kbd>Ctrl</kbd>+<kbd>V</kbd> | — | Colar no campo de busca (com ele ativo) |
 | Segurar <kbd>R</kbd> | — | Guardar o celular |
 | <kbd>F5</kbd> <kbd>F6</kbd> <kbd>F7</kbd> | — | Anterior / pausar / próxima (celular guardado, só com música tocando) |
 
@@ -93,7 +95,7 @@ Mod feito por fã, sem ligação com a Rockstar Games, o YouTube ou o Spotify. A
 <details>
 <summary><b>English</b></summary>
 
-**Tocaí** is a music player app for the GTA VI phone (VODKA + VISE + phone-kit). Search YouTube or SoundCloud and listen in game; music keeps playing with the phone pocketed, connects to the car's "Bluetooth", and reacts to the scene (car doors, tunnels, underwater).
+**Tocaí** is a music player app for the GTA VI phone (VODKA + VISE + phone-kit). Search YouTube or SoundCloud and listen in game; music keeps playing with the phone pocketed, connects to the car's "Bluetooth", and reacts to the scene (car doors, tunnels, underwater). Paste YouTube, SoundCloud or Spotify links into the search with Ctrl+V; typing no longer moves your character.
 
 **Install** (game closed): download the zip from [Releases](../../releases/latest), run `1 - Instalar requisitos.bat` (Python, yt-dlp, ffmpeg, Node.js via winget), then `2 - Instalar Tocai.bat` and pick your VODKA folder. Launch the game as usual; the player starts automatically.
 

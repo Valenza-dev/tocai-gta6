@@ -37,6 +37,7 @@
     lastId = id;
     pending.push(Object.assign({ id, op }, args));
     flush();
+    return id;
   }
   async function flush() {
     if (writing) { again = true; return; }
@@ -602,6 +603,50 @@
 
   // ---------------------------------------------------------------- som e Bluetooth
   let somHold = 0;
+  // modo de digitação: avisa o jogo (tocai_keys.luau) enquanto um campo de texto está ativo, para as
+  // letras não mexerem o personagem. O aviso se repete; se ele parar, o jogo solta o personagem sozinho.
+  const HINT = $('q-hint').textContent;
+  const editing = () => [...document.querySelectorAll('input.pk-editing')].find(shown) || null;
+  let typingOn = false;
+  function tellTyping(beat) {
+    const on = !!editing();
+    if (on === typingOn && !(beat && on)) return;
+    if (on !== typingOn) {
+      $('q-hint').textContent = on ? 'Digitando · Ctrl+V cola · Enter busca · Esc sai' : HINT;
+      $('q-hint').classList.toggle('typing', on);
+    }
+    typingOn = on;
+    try { if (inPhone) window.phone.emit('tocai.typing', on); } catch (_) {}
+  }
+  new MutationObserver(() => tellTyping(false)).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open'] });
+  setInterval(() => tellTyping(true), 400);
+
+  // Ctrl+V: o player lê o texto copiado no Windows e devolve em paste.json
+  let pasting = false;
+  async function paste() {
+    const el = editing();
+    if (!el) { if (view === 'search') toast('Aperte Enter no campo de busca antes de colar'); return; }
+    if (pasting) return;
+    pasting = true;
+    try {
+      const id = send('paste');
+      for (let n = 0; n < 30; n++) {
+        await new Promise((r) => setTimeout(r, 80));
+        const p = await readJSON('paste');
+        if (!p || p.id !== id) continue;
+        if (editing() !== el) return;
+        if (!p.text) { toast('Não há texto copiado'); return; }
+        // um link substitui o que estava escrito; texto comum entra no fim
+        el.value = (/^(https?:\/\/|spotify:)/i.test(p.text) ? p.text : el.value + p.text).slice(0, 300);
+        el.scrollLeft = el.scrollWidth;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
+      toast('Não consegui colar: o player não respondeu');
+    } finally { pasting = false; }
+  }
+  if (window.phone && window.phone.on) window.phone.on('tocai.paste', paste);
+
   const BT_TXT = { car: 'Conectado ao carro', yield: 'Conectado (rádio do jogo ligado)', out: 'Conectado - tocando no carro',
     busy: 'Carro conectado ao outro personagem', foot: 'Tocando no celular', fone: 'Fones de ouvido (Bluetooth do carro livre)' };
   function renderSom() {

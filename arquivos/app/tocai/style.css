@@ -128,6 +128,8 @@ h2 { font-size: 15px; font-weight: 700; margin: 16px 2px 8px; color: var(--text)
   border: 1px solid var(--stroke); background: #fff; color: #121212; outline: none; font-size: 14px;
 }
 .searchbar input.pk-editing { background: #fff !important; color: #121212; }
+.searchbar input.pk-editing, .newpl input.pk-editing { box-shadow: 0 0 0 3px var(--sp-green); }
+.hint.typing { color: var(--sp-green); font-weight: 700; }
 .icon-btn { width: 40px; height: 40px; flex: none; text-align: center; font-size: 18px; border-radius: 8px; background: var(--surface-2); }
 .icon-btn.accent { background: var(--sp-green); color: #000; }
 .head-actions { display: flex; gap: 6px; margin: 4px 0 8px; flex-wrap: wrap; }

@@ -38,7 +38,7 @@ import time
 import urllib.request
 from ctypes import wintypes
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 try:
     import numpy as np
@@ -682,13 +682,50 @@ class Media:
 
 
 # ---------------------------------------------------------------------------------------------
+# Área de transferência (Ctrl+V na busca)
+# ---------------------------------------------------------------------------------------------
+def clipboard_text(limit=300):
+    """Texto copiado no Windows, em uma linha só e cortado em `limit`. '' se não houver texto."""
+    u32 = ctypes.WinDLL("user32", use_last_error=True)
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    u32.OpenClipboard.argtypes = [wintypes.HWND]
+    u32.GetClipboardData.argtypes = [wintypes.UINT]
+    u32.GetClipboardData.restype = ctypes.c_void_p
+    k32.GlobalLock.argtypes = k32.GlobalUnlock.argtypes = k32.GlobalSize.argtypes = [ctypes.c_void_p]
+    k32.GlobalLock.restype = ctypes.c_void_p
+    k32.GlobalSize.restype = ctypes.c_size_t
+    for _ in range(8):  # outro programa pode estar usando neste instante
+        if u32.OpenClipboard(None):
+            break
+        time.sleep(0.02)
+    else:
+        return ""
+    try:
+        h = u32.GetClipboardData(13)  # CF_UNICODETEXT
+        p = k32.GlobalLock(h) if h else None
+        if not p:
+            return ""
+        try:
+            raw = ctypes.string_at(p, min(k32.GlobalSize(h), 8192))
+        finally:
+            k32.GlobalUnlock(h)
+    finally:
+        u32.CloseClipboard()
+    text = raw[:len(raw) // 2 * 2].decode("utf-16-le", "replace").split("\0", 1)[0]
+    return " ".join(text.split())[:limit]
+
+
+# ---------------------------------------------------------------------------------------------
 # Daemon
 # ---------------------------------------------------------------------------------------------
 class Daemon:
     def __init__(self, data_dir, ffmpeg):
         self.dir = data_dir
         self.p = {n: os.path.join(data_dir, f"{n}.json") for n in
-                  ("state", "cmd", "library", "search", "art", "session")}
+                  ("state", "cmd", "library", "search", "art", "session", "paste")}
+        self.paste_clear = 0.0  # quando apagar o texto colado de paste.json
+        if os.path.exists(self.p["paste"]):
+            write_json(self.p["paste"], {})
         self.ffmpeg = ffmpeg
         self.media = Media()
         self.lock = threading.RLock()
@@ -1589,6 +1626,9 @@ class Daemon:
                 q = (c.get("q") or "").strip()
                 if q:
                     self.start_search(q)
+            elif op == "paste":  # Ctrl+V na busca: só lê a área de transferência quando a página pede
+                write_json(self.p["paste"], {"id": c.get("id"), "text": clipboard_text()})
+                self.paste_clear = time.time() + 4
             elif op == "resync":
                 self.state_dirty = True
 
@@ -1655,6 +1695,9 @@ class Daemon:
             self.poll_world()
             self.poll_som()
             self.bt_tick()
+            if self.paste_clear and time.time() > self.paste_clear:
+                self.paste_clear = 0.0
+                write_json(self.p["paste"], {})  # não deixa o texto copiado guardado em disco
             if self.game_paused() != getattr(self, "_gp", False):
                 with self.lock:
                     self.apply_scene()
